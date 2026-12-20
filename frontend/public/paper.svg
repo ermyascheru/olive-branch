@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="900" viewBox="0 0 800 900" preserveAspectRatio="none">
+<defs>
+<linearGradient id="kraft" x2=".85" y2="1"><stop stop-color="#826040"/><stop offset=".42" stop-color="#e0bc93"/><stop offset=".8" stop-color="#ac8056"/><stop offset="1" stop-color="#674427"/></linearGradient>
+<filter id="tear" x="-15%" y="-12%" width="130%" height="124%">
+<feTurbulence type="fractalNoise" baseFrequency=".017" numOctaves="6" result="rough"/>
+<feDisplacementMap in="SourceGraphic" in2="rough" scale="46" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".44" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="cloud"><feTurbulence type="fractalNoise" baseFrequency=".009" numOctaves="5"/><feColorMatrix type="saturate" values="0"/></filter>
+<path id="page" d="M305 -70 L250 58 165 122 111 228 58 272 94 395 43 522 72 626 24 763 48 843 12 980 H900 V-70Z"/>
+<clipPath id="crop"><use href="#page"/></clipPath>
+</defs>
+<g filter="url(#tear)">
+<use href="#page" fill="#f4dfbb" transform="translate(-10 -7)"/>
+<use href="#page" fill="url(#kraft)"/>
+<g clip-path="url(#crop)" style="mix-blend-mode:multiply">
+<rect width="900" height="990" filter="url(#cloud)" opacity=".65"/>
+<rect width="900" height="990" filter="url(#grain)" opacity=".85"/>
+</g>
+</g></svg>
