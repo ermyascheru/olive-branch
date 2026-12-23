@@ -2,33 +2,50 @@
   "name": "olive-branch",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
   "scripts": {
     "dev": "vite frontend",
     "build": "tsc -p frontend && vite build frontend",
     "preview": "vite preview frontend",
-    "test": "node tests/test.mjs",
-    "start": "node backend/server.mjs"
+    "test": "node tests/backend.mjs && node tests/recovery.test.mjs && node tests/test.mjs",
+    "start": "node --env-file-if-exists=backend/.env backend/src/server.ts",
+    "migrate": "node --env-file-if-exists=backend/.env backend/src/migrate.ts",
+    "lint": "eslint frontend/src backend/src shared ops tests/test.mjs tests/backend.mjs tests/artwork.mjs tests/recovery.test.mjs",
+    "check": "tsc -p backend && tsc -p frontend",
+    "verify": "npm run format && npm run lint && npm run check && npm run build && npm test",
+    "format": "prettier --check frontend/src backend/src shared tests/test.mjs tests/artwork.mjs tests/backend.mjs tests/recovery.test.mjs ops/*.mjs",
+    "import": "node --env-file-if-exists=backend/.env backend/src/import.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/dm-sans": "^5.3.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.94.0",
+    "pg": "^8.23.1",
     "playwright-core": "^1.66.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8",
     "sharp": "^0.35.6",
-    "typescript": "^7.0.2",
-    "vite": "^7.3.8"
+    "vite": "^7.3.8",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "prettier": "^3.10.3"
+    "@axe-core/playwright": "^4.14.1",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "@typescript-eslint/parser": "^8.77.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }

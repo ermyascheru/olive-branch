@@ -1,0 +1,277 @@
+section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 7vw var(--pad);
+  background: radial-gradient(
+    ellipse at 62% 56%,
+    #393723,
+    #222414 49%,
+    #16190d 92%
+  );
+}
+.intro {
+  min-height: max(calc(100svh - var(--head)), 54vw);
+  display: flex;
+  align-items: center;
+  padding: 5vw var(--pad) 9vw;
+  background: radial-gradient(ellipse at 47% 53%, #35331e, #1b1d10 72%);
+}
+small,
+.scroll {
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #efbd71;
+  font-size: clamp(12px, 1.14vw, 22px);
+  letter-spacing: 0.21em;
+}
+h1,
+h2,
+h3,
+em {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+}
+h1,
+h2 {
+  font-size: 7.9vw;
+  letter-spacing: -0.052em;
+  line-height: 0.91;
+  margin: 0.24em 0 0.32em;
+}
+h2 {
+  font-size: 6.2vw;
+}
+em {
+  color: var(--gold);
+}
+h3 {
+  font-size: clamp(25px, 2.1vw, 46px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin: 0.6em 0 0.4em;
+}
+p {
+  max-width: 37ch;
+  margin: 1em 0 1.6em;
+}
+.intro p {
+  font-size: clamp(17px, 1.62vw, 34px);
+  line-height: 1.42;
+  max-width: 35ch;
+}
+.actions,
+.filters {
+  gap: 1.7vw;
+}
+.scroll {
+  position: absolute;
+  bottom: 4vw;
+  gap: 1em;
+  font-size: clamp(10px, 0.95vw, 20px);
+  letter-spacing: 0.14em;
+  color: var(--cream);
+}
+.scroll svg {
+  color: var(--gold);
+}
+.art {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  animation: fromRight 1.5s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+.hero {
+  width: 50.5%;
+  height: 100%;
+}
+.light {
+  color: var(--ink);
+  background: linear-gradient(110deg, #f6e6d2, #e9d2b8);
+}
+.light small,
+.light em {
+  color: #895418;
+}
+.services {
+  width: 49%;
+}
+.cards,
+.row {
+  align-items: stretch;
+  gap: 0;
+}
+.cards {
+  padding: 5vw 3vw;
+}
+.cards article,
+.row > div {
+  flex: 1;
+  min-width: 0;
+  padding: 1.7vw;
+  border-left: 1px solid #af864977;
+  font-size: 0.87em;
+}
+.cards article:first-child,
+.row > div:first-child {
+  border: 0;
+}
+.cards article {
+  text-align: center;
+  animation: fromRight 0.75s both;
+}
+.cards article:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.cards article:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.cards article:nth-child(4) {
+  animation-delay: 0.3s;
+}
+.cards article:nth-child(5) {
+  animation-delay: 0.4s;
+}
+article > svg {
+  width: 50px;
+  height: 50px;
+  stroke-width: 1.2;
+  color: #915c20;
+}
+article a {
+  text-decoration: underline;
+}
+article a svg {
+  border: 1px solid;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+}
+details {
+  padding: 1em 0;
+  border-top: 1px solid #b39a6680;
+}
+summary {
+  font-weight: 600;
+  margin-bottom: 0.5em;
+}
+.filters {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 2em 0;
+}
+.filters button {
+  background: transparent;
+  font-size: 0.85em;
+  padding: 0.55em 1.2em;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2vw;
+}
+.grid img {
+  width: 100%;
+  aspect-ratio: 1.62;
+  object-fit: cover;
+  border-radius: 14px;
+  transition: 0.4s;
+  animation: fromRight 0.9s both;
+}
+.grid a:nth-child(3n + 2) {
+  margin-top: 3vw;
+}
+.grid a:hover img {
+  transform: scale(1.025);
+}
+.grid p {
+  font-size: 0.87em;
+  opacity: 0.8;
+}
+.story {
+  min-height: 59vw;
+}
+.story p {
+  max-width: 42vw;
+}
+.about {
+  width: 49%;
+  top: 4vw;
+  mix-blend-mode: multiply;
+}
+.vision {
+  width: 49%;
+  height: 100%;
+  animation-duration: 1.8s;
+}
+.row {
+  margin: 4vw 0 2vw;
+}
+.story .row {
+  background: #f2dfc8e6;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4vw;
+}
+.split h2 {
+  font-size: 5.3vw;
+}
+.info,
+footer > div,
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+.info a,
+.info span,
+footer a,
+footer span {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+}
+.leaf {
+  width: 20vw;
+  right: 50%;
+  mix-blend-mode: multiply;
+  animation: fromRight 1.25s both;
+}
+form {
+  background: #d7bda081;
+  padding: 3vw;
+  border-radius: 30px;
+}
+input,
+textarea,
+select {
+  background: #fff2;
+  border: 1px solid #aa794e;
+  border-radius: 12px;
+  padding: 0.9em;
+  width: 100%;
+}
+::placeholder {
+  color: #534537;
+}
+form .btn {
+  width: 100%;
+  justify-content: center;
+}
+footer {
+  padding: 5vw;
+  align-items: flex-start;
+  gap: 2em;
+  flex-wrap: wrap;
+  border-top: 1px solid #ac8549;
+}
+footer a:hover {
+  color: var(--gold);
+}
+footer em {
+  font-size: 1.4em;
+}

@@ -1,26 +1,30 @@
 # Olive Branch
 
-React, Vite and TypeScript frontend with a Node.js inquiry API. Open the repository root in VS Code. Both deployments use the root package.json and main branch. Use Node 24 locally. Run npm ci and npm run dev for local development. Vite handles local submissions through the same handler as Render.
+React and Vite website with a separate Node 24 TypeScript inquiry API. The main journey is to browse the five portfolio concepts, choose a service and send one inquiry. Existing artwork, routes, Psalm 52:8 and reduced motion support are preserved.
 
-## 1. Deploy the backend on Render
+## Local setup
 
-1. In the [Render dashboard](https://dashboard.render.com/) select New → Web Service. Connect GitHub and grant access to ermyascheru/olive-branch. Choose main and leave Root Directory blank.
-2. Choose Node, a unique service name, build command `npm ci --omit=dev`, start command `npm start`, and health check path `/health`. Render supplies PORT.
-3. Choose a paid instance and attach a [persistent disk](https://render.com/docs/disks) at `/var/data`. Review costs before confirming. Free local storage loses submissions on restart or redeploy. For free compute, replace file storage with an external database first.
-4. Set INQUIRY_FILE to `/var/data/olive-inquiries.ndjson`. Set FRONTEND_URL temporarily to `https://example.invalid` until the Vercel production URL is known. Deploy.
-5. Copy the resulting HTTPS origin, for example `https://your-service.onrender.com`. Open its /health path and confirm it says ok. The root URL returns 404 by design.
+Use Node 24.18 or later in the 24 series, npm and Chrome. Run commands from the repository root. Install with `npm ci`. Open two terminals and run `npm start` and `npm run dev`. Visit http://localhost:5173. The local Vite proxy forwards /api to 127.0.0.1:10000. Default local storage is embedded PostgreSQL under .data/local. Only one process may open it. Stop the local API before browser tests. To preview the production bundle locally, run npm run build and npm run preview with FRONTEND_URL=http://localhost:4173 on the backend.
 
-## 2. Deploy the frontend on Vercel
+Environment templates are in frontend/.env.example and backend/.env.example. Copy to .env in each folder for overrides. Only public settings belong in frontend. Do not use production credentials for tests. For optional full PostgreSQL development set LOCAL_DB_PASSWORD in your shell, run `docker compose up -d db`, and set DATABASE_URL in backend/.env to postgresql://olive:YOUR_URL_ENCODED_PASSWORD@127.0.0.1:5432/olive_dev. Run npm run migrate before npm start. Docker is optional.
 
-1. At [New Project](https://vercel.com/new), import the same private repository. Allow GitHub access if prompted. Keep Root Directory at `./`, choose Vite, and use main for production.
-2. The root vercel.json sets build command `npm run build`, output directory `frontend/dist` and the fallback for React Router. Use `npm ci` for installation.
-3. Add production variable VITE_API_URL with the Render HTTPS origin only, without /health or /api. This value is public. Deploy. Redeploy after changing this variable.
-4. Copy the stable production origin such as `https://your-project.vercel.app`. In Render → Environment replace FRONTEND_URL with that exact origin, save and redeploy. Use the canonical domain if adding a custom domain. Only one browser origin is allowed.
+## Organization
 
-## 3. Verify before sharing
+- frontend/src contains pages, navigation, shared components, artwork, styles, data and a typed form client. Static assets are under frontend/public.
+- shared/services.ts holds the service names accepted by the browser and server.
+- backend/src separates startup, HTTP handling, validation, database access, SQL migration and the legacy importer.
+- tests covers responsive pages, keyboard navigation, motion, accessibility, API, recovery and submission retries. ops contains monitoring and backup tooling.
+- [API contract](docs/api.md) and [operations, import and recovery](docs/operations.md).
 
-Refresh /services and /work directly. Submit a dummy inquiry on the production site. Check for HTTP 201 on POST /api/inquiries and the confirmation message. In the private Render shell check `wc -l /var/data/olive-inquiries.ndjson` before and after submission. Each line is a JSON record. No email is sent. Keep records private and plan backups and retention. Verify contact details, legal copy and portfolio examples before launch. Add abuse protection before advertising the form.
+## Verification
 
-For changes, use VS Code Source Control to review, commit and sync main. Check both dashboards for successful deployments.
+Run `npm run verify` for formatting, lint, both type checks, production build and tests. Use `npm audit --audit-level=high` for dependency checks. Tests need ports 4389 and 10000 free. Run without frontend/.env overrides. TEST_DATABASE_URL optionally targets a **disposable** PostgreSQL database and writes synthetic rows. Without it tests use isolated PGlite instances. CI also runs PostgreSQL and an isolated restore. Do not share real inquiry data in tickets, logs or test fixtures.
 
-[Render web service guide](https://render.com/docs/web-services) · [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite)
+Acceptance requires one saved record on success and identical retries, rejection of invalid requests, preserved input after connection loss, accessible navigation on narrow screens, a working health check and tested recovery. Confirm the actual contact details, portfolio, retention policy and privacy copy with the owner before launch.
+
+## Staging and production
+
+1. Follow the [cutover checklist](docs/operations.md) before replacing a file-based deployment. Protect old inquiries before restarting Render. Provision a private PostgreSQL database with backups. Apply npm run migrate against the target with DATABASE_URL in a protected environment. No migration runs automatically against external databases.
+2. Render Node web service, repository root, Node 24, build `npm ci --omit=dev`, start `npm start`, health path /health. Set NODE_ENV=production, DATABASE_URL to the private connection URL and FRONTEND_URL to the intended HTTPS site origin. Render supplies PORT. The legacy INQUIRY_FILE setting is obsolete. A missing database URL fails startup in production.
+3. Vercel Vite project, repository root, Node 24, install npm ci including development dependencies. vercel.json sets npm run build, frontend/dist, security headers and SPA rewrites. Set VITE_API_URL to the Render HTTPS origin before building. Update FRONTEND_URL to the exact stable Vercel origin. Keep staging and production separate.
+4. Run the release and recovery checklist. No deployment is performed by the included workflows. Availability requires explicit SITE_URL and API_URL repository variables. Form submissions are stored privately and do not trigger email.

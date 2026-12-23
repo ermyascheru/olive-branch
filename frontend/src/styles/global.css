@@ -1,0 +1,73 @@
+@import "./base.css";
+@import "./components.css";
+@import "./responsive.css";
+@import "./artwork.css";
+@media (max-width: 700px) {
+  .scrapbook {
+    inset: auto 0 0;
+    width: 100%;
+    height: 94vw;
+  }
+}
+body {
+  margin: 0;
+}
+.skip {
+  position: fixed;
+  left: 1rem;
+  top: -10rem;
+  z-index: 20;
+  background: #fff;
+  color: #191d12;
+  padding: 1rem;
+}
+.skip:focus {
+  top: 1rem;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+main:focus {
+  outline: 0;
+}
+form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9em;
+}
+form input,
+form textarea,
+form select {
+  font-weight: 400;
+  border-color: #76572f;
+  min-width: 0;
+}
+form input[hidden] {
+  display: none;
+}
+@media (max-width: 950px) {
+  nav.open {
+    max-height: calc(100dvh - var(--head));
+    overflow-y: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.pageTitle {
+  font-size: 6.2vw;
+}
+.split .pageTitle {
+  font-size: 5.3vw;
+}
+@media (max-width: 700px) {
+  .pageTitle,
+  .split .pageTitle {
+    font-size: 10vw;
+  }
+}

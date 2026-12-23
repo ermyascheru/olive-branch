@@ -8,3 +8,9 @@ tests/*
 !tests/test.mjs
 !tests/artwork.mjs
 !tests/backend.mjs
+
+!.env.example
+.data/
+backups/
+*.dump
+!tests/*.test.mjs

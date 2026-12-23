@@ -1,10 +1,7 @@
-import {setup} from "../backend/inquiries.mjs";
-export default {
-  plugins: [
-    {
-      name: "inquiries",
-      configureServer: setup,
-      configurePreviewServer: setup,
-    },
-  ],
-};
+import { defineConfig } from "vite";
+export default defineConfig({
+  server: {
+    fs: { allow: [".."] },
+    proxy: { "/api": { target: "http://127.0.0.1:10000" } },
+  },
+});
